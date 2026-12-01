@@ -59,7 +59,7 @@
 .schedule{padding:10px 15px;font-size:12px;font-weight:700}
 /* Franja de gente con borde superior irregular y navegación horizontal. */
 .people{isolation:isolate;padding:52px 4% 32px;min-height:165px;margin-top:20px;gap:2.5%}
-.people::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-28px;height:40px;background:#151515;clip-path:polygon(0 55%,4% 29%,8% 58%,13% 40%,17% 62%,22% 30%,27% 53%,33% 39%,39% 62%,44% 36%,50% 57%,56% 35%,61% 54%,67% 28%,72% 59%,78% 35%,84% 52%,89% 29%,94% 55%,100% 30%,100% 100%,0 100%)}
+.people::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:calc(-1 * clamp(28px,4.4vw,68px));height:clamp(29px,4.5vw,69px);background-image:url('/hero-iglesia.png');background-repeat:no-repeat;background-size:100% auto;background-position:center 90%}
 .people h2{position:relative;flex-basis:22%;white-space:nowrap}
 .people h2::after{content:'';position:absolute;width:108px;height:4px;background:#e90024;border-radius:100%;right:14%;bottom:-14px;transform:rotate(-6deg)}
 .people-list{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.people-list::-webkit-scrollbar{display:none}.person{scroll-snap-align:start}
