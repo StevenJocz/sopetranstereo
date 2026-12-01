@@ -47,3 +47,23 @@
 .people-list{display:flex;flex:1;justify-content:space-between;gap:12px}.person{display:flex;align-items:center;gap:12px;min-width:0}.person strong,.person small{display:block;white-space:nowrap}.person strong{font-size:14px}.person small{font-size:12px}.portrait{display:block;width:clamp(56px,7vw,105px);aspect-ratio:1.16;border-radius:13px;background-image:url('/hero-iglesia.png');background-size:1463% auto;background-repeat:no-repeat;flex:none}.luz{background-position:30.1% 97.8%}.esteban{background-position:46.5% 97.8%}.jorge{background-position:62.8% 97.8%}.mariana{background-position:80.1% 97.8%}.people-note{position:absolute;right:4%;bottom:2px;font-size:10px;color:#aaa;margin:0}
 @media(max-width:900px){.news-grid{grid-template-columns:1fr 1fr}.fruit{grid-column:auto}.news-more{display:none}.people{display:block}.people h2{border:0;margin-bottom:25px}.people-list{overflow-x:auto;justify-content:flex-start;gap:28px;padding-bottom:14px}.person{flex:none}.people-note{bottom:4px}}
 @media(max-width:600px){.news-grid{grid-template-columns:1fr;gap:14px}.news-stack{min-height:180px}.feature,.fruit{aspect-ratio:547/198}.fruit{background-size:307.2% auto}.section-title p{font-size:13px}.news.section{padding:35px 5%}.news-item h3{font-size:14px}.people{padding:38px 5%}.portrait{width:80px}}
+
+/* Radio: controles reales con el ritmo y el contraste de la referencia. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.player{width:min(1160px,76%);min-height:64px;padding:8px 27px;gap:18px;border-radius:40px;background:#171717}
+.player-logo{width:48px;height:48px;flex:none;background-image:url('/hero-iglesia.png');background-size:3200% auto;background-position:15.6% 53%;border-radius:5px}
+.station{min-width:135px}.station strong,.player-info strong{font-size:13px}.station small,.player-info small{font-size:11px;white-space:nowrap}
+.player-info{min-width:180px}.play-button{width:44px;height:44px}.wave{font-size:18px;letter-spacing:0;color:#f02038;white-space:nowrap}
+.volume{gap:10px;white-space:nowrap}.volume input{width:105px;height:5px;accent-color:#ef1736;cursor:pointer}
+.whatsapp-placeholder{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #ddd;border-radius:50%;font-size:23px;color:#fff}
+.schedule{padding:10px 15px;font-size:12px;font-weight:700}
+/* Franja de gente con borde superior irregular y navegación horizontal. */
+.people{isolation:isolate;padding:52px 4% 32px;min-height:165px;margin-top:20px;gap:2.5%}
+.people::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-28px;height:40px;background:#151515;clip-path:polygon(0 55%,4% 29%,8% 58%,13% 40%,17% 62%,22% 30%,27% 53%,33% 39%,39% 62%,44% 36%,50% 57%,56% 35%,61% 54%,67% 28%,72% 59%,78% 35%,84% 52%,89% 29%,94% 55%,100% 30%,100% 100%,0 100%)}
+.people h2{position:relative;flex-basis:22%;white-space:nowrap}
+.people h2::after{content:'';position:absolute;width:108px;height:4px;background:#e90024;border-radius:100%;right:14%;bottom:-14px;transform:rotate(-6deg)}
+.people-list{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.people-list::-webkit-scrollbar{display:none}.person{scroll-snap-align:start}
+.people-controls{display:flex;gap:10px;flex:none}.people-controls button{width:38px;height:38px;border:1px solid #eee;border-radius:50%;background:transparent;color:white;font-size:21px;cursor:pointer}.people-controls button:hover{background:#fff;color:#111}.people-controls button:focus-visible{outline:2px solid #ffca28;outline-offset:3px}
+@media(max-width:1200px){.player{width:90%;gap:12px}.wave{display:none}.player-info{min-width:0;flex:1}}
+@media(max-width:900px){.player{width:92%}.whatsapp-placeholder{display:none}.people-controls{position:absolute;right:5%;top:48px}.people h2{display:inline-block;padding-right:0}.people h2::after{right:0}.people-list{margin-top:10px}}
+@media(max-width:600px){.player{width:92%;border-radius:22px;padding:12px 18px;min-height:0}.station{min-width:0;flex:1}.player-info{display:block;flex:0 0 100%}.player-info strong{display:none}.people{padding:44px 5% 36px}.people-controls{top:45px}.people-note{font-size:10px}}
