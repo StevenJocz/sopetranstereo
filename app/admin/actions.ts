@@ -33,7 +33,7 @@ export async function saveArticle(form: FormData) {
   const status = form.get('status') === 'published' ? 'published' : 'draft';
   if (!/^[0-9a-f-]{36}$/i.test(id) || !title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !category) throw new Error('Revisa el título, la categoría y el enlace de la noticia.');
   if (status === 'published' && (!summary || !body)) throw new Error('Una noticia publicada necesita resumen y contenido.');
-  if (imageUrl && !['/cultura-ilustracion.png','/portada-collage.png','/mangos-ilustracion.png'].includes(imageUrl)) { try { const u = new URL(imageUrl); if (u.protocol !== 'https:') throw new Error(); } catch { throw new Error('La imagen debe tener una dirección HTTPS válida.'); } }
+  if (imageUrl && !['/cultura-ilustracion.png','/portada-collage.png','/mangos-ilustracion.png','/cultura-ilustracion.webp','/portada-collage.webp','/mangos-ilustracion.webp'].includes(imageUrl)) { try { const u = new URL(imageUrl); if (u.protocol !== 'https:') throw new Error(); } catch { throw new Error('La imagen debe tener una dirección HTTPS válida.'); } }
   if (sourceUrl) { try { if (new URL(sourceUrl).protocol !== 'https:') throw new Error(); } catch { throw new Error('La fuente debe tener una dirección HTTPS válida.'); } }
   if (Boolean(sourceName) !== Boolean(sourceUrl)) throw new Error('Completa el nombre y el enlace de la fuente.');
   await db().query(`INSERT INTO news_articles (id, slug, title, category, summary, body, image_url, status, published_at,source_name,source_url,is_example) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,CASE WHEN $8 = 'published' THEN now() ELSE NULL END,$9,$10,$11)
@@ -54,7 +54,7 @@ export async function saveDiscovery(form: FormData) {
   for(const item of [...value.places,...value.people]) {
     if(!item.title || !item.category || !item.description) throw new Error('Cada ficha necesita nombre, categoría y descripción.');
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)) throw new Error('El enlace de cada ficha debe contener letras minúsculas, números y guiones.');
-    for(const url of [item.source,item.image]) if(url && url!=='/iglesia-sopetran.png') {try{if(new URL(url).protocol!=='https:') throw new Error();}catch{throw new Error('Las fuentes e imágenes deben usar direcciones HTTPS válidas.');}}
+    for(const url of [item.source,item.image]) if(url && url!=='/iglesia-sopetran.png' && url!=='/iglesia-sopetran.webp') {try{if(new URL(url).protocol!=='https:') throw new Error();}catch{throw new Error('Las fuentes e imágenes deben usar direcciones HTTPS válidas.');}}
   }
   for(const items of [value.places,value.people]) if(new Set(items.map(item=>item.slug)).size!==items.length) throw new Error('Cada ficha de una sección debe tener un enlace diferente.');
   await db().query("INSERT INTO site_settings (key,value) VALUES ('discovery',$1::jsonb) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value,updated_at=now()",[JSON.stringify(value)]);
