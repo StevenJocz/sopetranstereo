@@ -129,6 +129,7 @@
 .person{flex:0 0 auto;gap:10px}
 .portrait{width:clamp(62px,5vw,90px)}
 .portrait.rosa{background-image:url('/persona-artesana.png');background-size:cover;background-position:center}
+.portrait{clip-path:polygon(0 8%,4% 6%,8% 3%,13% 5%,18% 2%,23% 4%,28% 1%,34% 4%,40% 2%,46% 5%,52% 2%,58% 4%,64% 1%,70% 4%,76% 2%,82% 5%,88% 2%,94% 5%,100% 3%,100% 100%,0 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 17%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 17%,#000 100%)}
 @media(max-width:900px){.people-list{gap:22px}.person{flex-basis:auto}.portrait{width:80px}}
 
 /* Trazos ligeros que se dibujan una sola vez sobre el paisaje. */
