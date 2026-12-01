@@ -14,3 +14,5 @@ Abre http://localhost:3000. La portada utiliza la imagen proporcionada como refe
 Las imágenes `portada-collage.png`, `cultura-ilustracion.png` y `mangos-ilustracion.png` son ilustraciones generadas para esta propuesta; el texto y los controles de la portada y las tarjetas se representan como elementos HTML independientes. Sustituir las ilustraciones y las noticias de ejemplo por materiales y contenidos autorizados antes de publicar.
 
 `montanas-recorte.png` y `persona-artesana.png` son ilustraciones generadas para la franja de personas. Rosa es un personaje de ejemplo, no un testimonio real.
+
+`montanas-continuas.png` es una silueta ilustrativa generada con fondo transparente y acento rojo para integrar el borde de la franja con su fondo oscuro.

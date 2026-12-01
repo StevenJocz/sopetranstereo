@@ -59,7 +59,7 @@
 .schedule{padding:10px 15px;font-size:12px;font-weight:700}
 /* Franja de gente con borde superior irregular y navegación horizontal. */
 .people{isolation:isolate;padding:30px 4% 28px;min-height:130px;margin-top:clamp(75px,7vw,110px);gap:2.5%}
-.people::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:calc(-100vw * 33 / 1536 + 1px);height:calc(100vw * 33 / 1536);background:url('/hero-iglesia.png') center calc(-100vw * 850 / 1536)/100% auto no-repeat}
+.people::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:calc(-1 * clamp(45px,4vw,70px));height:calc(clamp(45px,4vw,70px) + 80px);background:url('/montanas-continuas.png') center calc(-100vw * 330 / 2172)/100% auto no-repeat;mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 40%,transparent 100%)}
 .people h2{position:relative;flex-basis:22%;white-space:nowrap}
 .people h2::after{content:'';position:absolute;width:108px;height:4px;background:#e90024;border-radius:100%;right:14%;bottom:-14px;transform:rotate(-6deg)}
 .people-list{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.people-list::-webkit-scrollbar{display:none}.person{scroll-snap-align:start}
