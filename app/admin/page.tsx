@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icon from '../Icon';
 import { requireAdmin } from '../../lib/auth';
 import { db } from '../../lib/db';
 import { getHomeSettings, type Article } from '../../lib/content';
@@ -12,7 +13,7 @@ export default async function AdminPage({searchParams}:{searchParams:Promise<{gu
   await requireAdmin();
   const [articles, home, params, discovery, services] = await Promise.all([db().query<Article>('SELECT * FROM news_articles ORDER BY updated_at DESC'), getHomeSettings(), searchParams, getDiscovery(), getServices()]);
   return <div className="admin-shell"><header className="admin-header"><Link href="/" className="admin-logo">Sopetrán <span>Stereo</span></Link><div><Link href="/noticias">Ver noticias</Link><form action={logout}><button>Cerrar sesión</button></form></div></header><main className="admin-main">
-    <div className="admin-heading"><div><p className="admin-kicker">TU EMISORA, TUS HISTORIAS</p><h1>Administración<span>.</span></h1><p>Administra noticias, portada, radio y las personas destacadas.</p></div><Link className="admin-primary" href="/admin/noticias/nueva">＋ Nueva noticia</Link></div>
+    <div className="admin-heading"><div><p className="admin-kicker">TU EMISORA, TUS HISTORIAS</p><h1>Administración<span>.</span></h1><p>Administra noticias, portada, radio y las personas destacadas.</p></div><Link className="admin-primary" href="/admin/noticias/nueva"><Icon name="plus"/> Nueva noticia</Link></div>
     {params.guardado && <p className="admin-success" role="status">Cambios guardados.</p>}
     <section className="admin-panel"><div className="admin-section-head"><div><p className="admin-kicker">CONTENIDO EDITORIAL</p><h2>Noticias</h2></div><span>{articles.rowCount} en total</span></div>{articles.rows.length ? <div className="admin-article-list">{articles.rows.map(article => <div className="admin-article" key={article.id}><div><span className={`admin-status ${article.status}`}>{article.status === 'published' ? 'Publicada' : 'Borrador'}</span><h3>{article.title}</h3><p>{article.category} · /noticias/{article.slug}</p></div><div className="admin-actions"><Link href={`/admin/noticias/${article.id}`}>Editar</Link><DeleteArticle id={article.id} title={article.title}/></div></div>)}</div> : <div className="admin-empty"><strong>Aún no hay noticias.</strong><p>Crea la primera como borrador y publícala cuando esté lista.</p></div>}</section>
     <form action={saveHome} className="admin-panel admin-form admin-grid"><div className="admin-wide admin-section-head"><div><p className="admin-kicker">IDENTIDAD DE LA PORTADA</p><h2>Textos e imágenes</h2></div></div>
