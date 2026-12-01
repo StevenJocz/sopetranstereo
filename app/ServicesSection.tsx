@@ -1,0 +1,5 @@
+import type {ServiceContent} from '../lib/services';
+export default function ServicesSection({content}:{content:ServiceContent}){
+  const cards=[{title:content.culture_title,text:content.culture_text,icon:'♪'},{title:content.social_title,text:content.social_text,icon:'✳'},{title:content.commercial_title,text:content.commercial_text,icon:'↗'}];
+  return <section className="services-section" id="servicios"><div className="services-heading"><div><p className="eyebrow">LA RADIO QUE NOS UNE</p><h2>Estamos <em>contigo.</em></h2></div><p>Una voz para compartir, conectar y construir comunidad.</p></div><div className="services-cards">{cards.map((card,i)=><article key={i}><div className="services-card-top"><span>0{i+1} / SOPETRÁN STEREO</span><b aria-hidden="true">{card.icon}</b></div><h3>{card.title}</h3><p>{card.text}</p></article>)}</div><article className="corporation" id="corporacion"><div><p className="eyebrow">NUESTRA RAZÓN DE SER</p><h2>{content.corporation_title}<span>.</span></h2></div><p>{content.corporation_text}</p><span className="corporation-mark" aria-hidden="true">✳</span></article></section>;
+}

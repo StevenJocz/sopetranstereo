@@ -1,0 +1,38 @@
+[
+  {
+    "id":"a1400000-0000-4000-8000-000000000001",
+    "slug":"fiestas-frutas-sopetran-2026",
+    "title":"Las Fiestas de las Frutas reunieron cultura y tradición en 2026",
+    "category":"Cultura",
+    "summary":"Una mirada a la celebración que destacó la riqueza frutera y cultural de Sopetrán.",
+    "body":"La agenda de Comfenalco Antioquia registró las Fiestas de las Frutas de Sopetrán entre el 22 y el 29 de junio de 2026.\n\nLa programación anunciada reunió música, expresiones artísticas, desfiles y gastronomía alrededor de la tradición agrícola del municipio.\n\nEsta nota es un ejemplo editorial basado en la fuente enlazada; la fotografía es una ilustración generada.",
+    "image_url":"/cultura-ilustracion.png",
+    "source_name":"Agenda Infolocal de Comfenalco Antioquia",
+    "source_url":"https://infolocal.comfenalcoantioquia.com/index.php/agenda/fiestas-frutas-2026",
+    "published_at":"2026-06-22T12:00:00.000Z"
+  },
+  {
+    "id":"a1400000-0000-4000-8000-000000000002",
+    "slug":"sopetran-410-anos-2026",
+    "title":"Sopetrán celebró 410 años con una agenda cultural",
+    "category":"Memoria",
+    "summary":"Música, tradición y actividades para la comunidad hicieron parte de la conmemoración de 2026.",
+    "body":"En febrero de 2026, Sopetrán conmemoró sus 410 años con una programación cultural y artística. Telemedellín informó sobre las actividades previstas para celebrar la historia y las tradiciones del municipio.\n\nLa agenda Infolocal de Comfenalco Antioquia situó la celebración entre el 22 de febrero y el 1 de marzo de 2026.\n\nEsta nota es un ejemplo editorial basado en las fuentes enlazadas; la imagen es una ilustración generada.",
+    "image_url":"/portada-collage.png",
+    "source_name":"Telemedellín",
+    "source_url":"https://telemedellin.tv/sopetran-cumple-410-anos-vea-aqui-la-programacion/",
+    "published_at":"2026-02-24T12:00:00.000Z"
+  },
+  {
+    "id":"a1400000-0000-4000-8000-000000000003",
+    "slug":"casa-cultura-sopetran-2024",
+    "title":"En 2024 se evaluaron alternativas para la antigua Casa de la Cultura",
+    "category":"Patrimonio",
+    "summary":"Un reporte de 2024 abordó la búsqueda de opciones tras el incendio de la antigua sede cultural.",
+    "body":"Después del incendio ocurrido en abril de 2024 en la antigua sede de la Casa de la Cultura de Sopetrán, el Instituto de Cultura y Patrimonio de Antioquia informó que evaluaría alternativas para el inmueble, según reportó Caracol Radio.\n\nLa información corresponde a un reporte histórico de 2024 y no describe el estado actual de la edificación.\n\nEsta nota es un ejemplo editorial basado en la fuente enlazada.",
+    "image_url":"",
+    "source_name":"Caracol Radio",
+    "source_url":"https://caracol.com.co/2024/04/13/el-icpa-busca-recuperar-la-casa-de-la-cultura-de-sopetran-que-fue-afectada-por-un-incendio/",
+    "published_at":"2024-04-13T12:00:00.000Z"
+  }
+]

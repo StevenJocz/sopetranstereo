@@ -1,3 +1,5 @@
+CREATE SCHEMA IF NOT EXISTS sopetran_stereo;
+SET search_path TO sopetran_stereo;
 CREATE TABLE IF NOT EXISTS news_articles (
   id uuid PRIMARY KEY,
   slug text NOT NULL UNIQUE,
@@ -11,6 +13,9 @@ CREATE TABLE IF NOT EXISTS news_articles (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE news_articles ADD COLUMN IF NOT EXISTS source_name text NOT NULL DEFAULT '';
+ALTER TABLE news_articles ADD COLUMN IF NOT EXISTS source_url text NOT NULL DEFAULT '';
+ALTER TABLE news_articles ADD COLUMN IF NOT EXISTS is_example boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS site_settings (
   key text PRIMARY KEY,
   value jsonb NOT NULL,

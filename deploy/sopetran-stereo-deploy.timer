@@ -1,0 +1,11 @@
+[Unit]
+Description=Revisar actualizaciones de Sopetran Stereo
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+Persistent=true
+Unit=sopetran-stereo-deploy.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+services:
+  sopetran-web:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env.docker
+        format: raw
+    ports:
+      - "127.0.0.1:${SOPETRAN_PORT:-3010}:3000"
+    networks:
+      - default
+      - existing_db
+networks:
+  existing_db:
+    external: true
+    name: ${SOPETRAN_DB_NETWORK:?Defina la red Docker existente}

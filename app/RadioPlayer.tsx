@@ -1,26 +1,19 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRadio } from './RadioProvider';
+import ScheduleButton from './ScheduleButton';
+import RadioIcon from './RadioIcon';
 
-export default function RadioPlayer({streamUrl,whatsappNumber}:{streamUrl:string;whatsappNumber:string}) {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const stream = streamUrl || process.env.NEXT_PUBLIC_RADIO_STREAM_URL;
-  const [message, setMessage] = useState(stream ? 'Lista para escuchar' : 'Transmisión por configurar');
-  async function toggle() {
-    if (!audio.current || !stream) return;
-    if (playing) { audio.current.pause(); return; }
-    setMessage('Conectando…');
-    try { await audio.current.play(); } catch { setMessage('No fue posible conectar'); }
-  }
+const bars=[14,21,26,18,23,15,20,12,17,23,14,19,11,17,22,13,18,12,20,15,22,13,18,12,16,10,15,12,17,11,14,9];
+export default function RadioPlayer({whatsappNumber}:{whatsappNumber:string}) {
+  const {playing,message,volume,toggle,changeVolume}=useRadio();
   return <section className="player" id="radio" aria-label="Radio en vivo">
     <div className="player-logo" aria-hidden="true"/><div className="station"><strong>Sopetrán Stereo</strong><small>105.4 FM · {playing ? 'En vivo 🔴' : 'Nuestra radio'}</small></div>
-    <button className="play-button" type="button" onClick={toggle} disabled={!stream} aria-label={playing ? 'Pausar radio' : 'Reproducir radio'}>{playing ? 'Ⅱ' : '▶'}</button>
-    <div className="player-divider"/><div className="player-info"><strong>Al aire: Sopetrán Stereo</strong><small aria-live="polite">{message}</small></div>
-    <div className="wave" data-playing={playing} aria-hidden="true">▂▃▅▂▇▃▅▂█▅▃▇▂▅▃▆▂▅▃▁</div>
-    <label className="volume"><span aria-hidden="true">◀))</span><span className="sr-only">Volumen</span><input type="range" min="0" max="1" step="0.05" defaultValue="1" onChange={e => { if (audio.current) audio.current.volume = Number(e.target.value); }}/></label>
-    {whatsappNumber ? <a className="whatsapp-placeholder" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de la emisora">☏</a> : <span className="whatsapp-placeholder" title="WhatsApp por configurar" aria-label="WhatsApp por configurar">☏</span>}
-    <a className="schedule" href="#programacion"><span aria-hidden="true">▦</span> &nbsp; Programación</a>
-    <audio ref={audio} src={stream || undefined} preload="none" onPlaying={() => { setPlaying(true); setMessage('Escuchando en vivo'); }} onPause={() => { setPlaying(false); setMessage('Radio pausada'); }} onError={() => { setPlaying(false); setMessage('No fue posible conectar'); }}/>
+    <button className="play-button" type="button" onClick={toggle} aria-label={playing ? 'Pausar radio' : 'Reproducir radio'}><RadioIcon playing={playing}/></button>
+    <div className="player-divider"/><div className="player-info"><strong>Sopetrán Stereo</strong><small aria-live="polite">{message}</small></div>
+    <div className="radio-bars" data-playing={playing} aria-hidden="true">{bars.map((height,index)=><i key={index} style={{height:`${height}px`,animationDelay:`${-(index%9)*.11}s`}}/>)}</div>
+    <label className="volume"><span aria-hidden="true">◀))</span><span className="sr-only">Volumen</span><input type="range" min="0" max="1" step="0.05" value={volume} onChange={e=>changeVolume(Number(e.target.value))}/></label>
+    <a className="whatsapp-placeholder" href={`https://wa.me/${whatsappNumber || '573113159280'}`} target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de la emisora"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/><path d="M8.4 7.7c-.3.1-.7.6-.7 1.3 0 .8.6 1.9 1.5 2.9s2.5 2.1 3.8 2.4c.8.2 1.8.1 2.3-.5.3-.4.4-.9.3-1.1l-1.8-.9c-.2-.1-.4 0-.6.3l-.5.6c-.2.2-.4.2-.7 0-.6-.3-1.1-.7-1.6-1.2-.4-.4-.8-.9-1-1.4-.1-.2-.1-.4.1-.6l.5-.6c.1-.2.1-.4 0-.6l-.8-1.7c-.1-.2-.5-.2-.8-.1Z" fill="currentColor"/></svg></a>
+    <ScheduleButton className="schedule"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.7"/><path d="M8 3v5M16 3v5M4 10h16M8 14h3M13 14h3M8 17h3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>Programación</ScheduleButton>
   </section>;
 }

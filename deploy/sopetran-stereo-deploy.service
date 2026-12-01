@@ -1,0 +1,10 @@
+[Unit]
+Description=Actualizar Sopetran Stereo desde el repositorio
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/sopetran-stereo/app
+ExecStart=/usr/bin/bash /opt/sopetran-stereo/app/deploy/update.sh

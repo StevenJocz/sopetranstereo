@@ -1,29 +1,30 @@
 # Sopetrán Stereo
 
-Propuesta inicial de portada en Next.js.
+Sitio Next.js con noticias, programación y ajustes de portada administrables desde `/admin`. La señal predeterminada es la publicada por [Sopetrán Stereo](https://www.sopetranstereo.com/); también se puede cambiar desde el panel. El navegador requiere una interacción del usuario para comenzar la reproducción.
 
-```bash
-npm install
-npm run dev
-```
+Sin `DATABASE_URL` se muestran noticias de ejemplo con fuentes, una programación ficticia y personajes e historias ilustrativos. Con base de datos configurada, las noticias se consultan exclusivamente en ella. Los ejemplos se pueden cargar explícitamente con el comando de semilla descrito abajo. Las imágenes generadas y los contenidos de ejemplo deben revisarse antes de publicar.
 
-Abre http://localhost:3000. La portada utiliza la imagen proporcionada como referencia visual temporal; debe sustituirse por una composición con fotografías autorizadas antes de publicar. Para activar la radio, define `NEXT_PUBLIC_RADIO_STREAM_URL` en `.env.local` con una URL HTTPS de transmisión compatible con el navegador y reinicia el servidor. Sin ella, el reproductor indica que está pendiente. Los contenidos editoriales y enlaces de contacto requieren información real antes de publicar.
+## Desarrollo local
 
-`public/hero-iglesia.png` es una ilustración generada a partir de la maqueta y las referencias fotográficas aportadas para representar la fachada de la iglesia; no es una fotografía documental.
+1. `npm ci` y `npm run dev` para ver la página en http://localhost:3000.
+2. Para habilitar administración, copia `.env.example` a `.env.local`; configura `DATABASE_URL`, `ADMIN_USERNAME` y `ADMIN_SESSION_SECRET` (mínimo 32 caracteres aleatorios). Genera el secreto con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+3. Ejecuta `node scripts/hash-password.mjs` y copia la línea que muestra a `.env.local`, conservando las barras invertidas para los signos `$`.
+4. Ejecuta `node --env-file=.env.local scripts/init-db.mjs`, reinicia el servidor y entra en `/admin/ingresar`. Opcionalmente, carga ejemplos con `node --env-file=.env.local scripts/seed-demo.mjs`.
 
-Las imágenes `portada-collage.png`, `cultura-ilustracion.png` y `mangos-ilustracion.png` son ilustraciones generadas para esta propuesta; el texto y los controles de la portada y las tarjetas se representan como elementos HTML independientes. Sustituir las ilustraciones y las noticias de ejemplo por materiales y contenidos autorizados antes de publicar.
+## Docker con PostgreSQL existente
 
-`montanas-recorte.png` y `persona-artesana.png` son ilustraciones generadas para la franja de personas. Rosa es un personaje de ejemplo, no un testimonio real.
+Se requiere Docker Compose 2.30 o posterior por el formato `raw` del archivo de entorno. No se crea un contenedor PostgreSQL ni se inicia ninguna migración automáticamente. La aplicación usa exclusivamente el esquema `sopetran_stereo`; el usuario de PostgreSQL necesita permisos para crear y usar ese esquema. Hacer copia de seguridad y probar primero en una base no productiva.
 
-`montanas-continuas.png` es una silueta ilustrativa generada con fondo transparente y acento rojo para integrar el borde de la franja con su fondo oscuro.
+1. Copia `.env.docker.example` a `.env.docker`. Configura las credenciales, el secreto y la URL de PostgreSQL. En el host utiliza el nombre del servicio o contenedor accesible desde la red Docker, no `localhost`; codifica los caracteres especiales de usuario y contraseña en la URL.
+2. Ejecuta `node scripts/hash-password.mjs --docker` y copia la línea sin modificar a `.env.docker`. El formato `raw` conserva los signos `$`. Mantén el archivo privado y fuera de Git.
+3. Define en la terminal `SOPETRAN_DB_NETWORK` con el nombre de la red Docker existente compartida con PostgreSQL. Opcionalmente define `SOPETRAN_PORT` (por defecto 3010). Por ejemplo, en Linux: `export SOPETRAN_DB_NETWORK=nombre_de_red`.
+4. Construye con `docker compose build`, prepara el esquema con `docker compose run --rm sopetran-web node scripts/init-db.mjs` y, si quieres los ejemplos, ejecuta `docker compose run --rm sopetran-web node scripts/seed-demo.mjs`. La semilla no reemplaza noticias con el mismo slug.
+5. Inicia con `docker compose up -d`. El puerto se vincula a `127.0.0.1`; configura un proxy inverso con HTTPS para acceso público. Si el proxy está en una red Docker compartida, puede usar `sopetran-web:3000`.
 
-## Noticias y administración
+El panel usa una cuenta configurada en el servidor, una sesión HttpOnly y límite de intentos. El menú y algunos detalles gráficos no son administrables; las imágenes se indican por URL HTTPS o mediante las ilustraciones locales de ejemplo, sin carga de archivos. No hay credenciales ni servicios de producción configurados en el repositorio.
 
-El panel `/admin` permite crear, editar, publicar y eliminar noticias; cambiar textos e imágenes principales de portada; configurar la URL de transmisión, la programación y el número de WhatsApp; y editar hasta cinco personas destacadas. Las noticias solo aparecen públicamente cuando están publicadas. Las fotografías se proporcionan mediante una URL HTTPS autorizada; todavía no hay carga de archivos. Los enlaces del menú y algunos detalles gráficos aún no son administrables desde el panel.
+## Actualización continua con systemd
 
-1. Crea una base PostgreSQL para este proyecto y copia `.env.example` a `.env.local`.
-2. Configura `DATABASE_URL` con la conexión PostgreSQL, `ADMIN_USERNAME` con el usuario deseado y `ADMIN_SESSION_SECRET` con un secreto aleatorio de al menos 32 caracteres. Puedes generar el secreto localmente con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. No compartas estos valores ni subas `.env.local` al repositorio.
-3. Ejecuta `node scripts/hash-password.mjs`, introduce una contraseña larga y copia la línea que muestra a `.env.local`. Conserva las barras invertidas: Next.js las necesita para los signos `$` del hash. No compartas la contraseña ni el hash.
-4. Ejecuta `node --env-file=.env.local scripts/init-db.mjs` para crear las tablas sin borrar datos existentes. Reinicia `npm run dev` y entra a `/admin/ingresar`.
+La carpeta `deploy/` contiene un servicio y un temporizador para un servidor Linux con systemd y Docker Compose. El servidor consulta `main` cada dos minutos, construye la imagen antes de reemplazar el contenedor y guarda la revisión desplegada solo después de completar el proceso. Se usa un checkout dedicado en `/opt/sopetran-stereo/app`; nunca se sobrescriben cambios locales de archivos versionados. Si falla la construcción, el contenedor anterior sigue en ejecución. El usuario de PostgreSQL debe tener permiso para aplicar cambios no destructivos al esquema de la aplicación.
 
-El panel utiliza una sola cuenta configurada en el servidor, sesión HttpOnly de ocho horas y un límite global de cinco intentos por ventana de 15 minutos. Para despliegue público se necesita HTTPS, copias de seguridad, protección adicional de acceso/rate limiting en la infraestructura y revisión de seguridad. Cambiar el secreto invalida las sesiones. No se ha configurado ningún servicio de base de datos ni credenciales de producción en este repositorio.
+La instalación requiere configurar `.env` con `SOPETRAN_DB_NETWORK` y `.env.docker` con las credenciales, verificar el proxy y la red existentes y ejecutar una primera actualización manual. Solo entonces se copian las unidades a `/etc/systemd/system/`, se ejecuta `systemctl daemon-reload` y se activa `sopetran-stereo-deploy.timer`. El temporizador no inserta automáticamente las noticias de ejemplo. Revisa registros con `journalctl -u sopetran-stereo-deploy.service` y el estado con `systemctl status sopetran-stereo-deploy.timer`.
