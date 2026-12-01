@@ -17,7 +17,7 @@ export default function RadioPlayer() {
     <div className="player-logo" aria-hidden="true"/><div className="station"><strong>Sopetrán Stereo</strong><small>105.4 FM · {playing ? 'En vivo 🔴' : 'Nuestra radio'}</small></div>
     <button className="play-button" type="button" onClick={toggle} disabled={!stream} aria-label={playing ? 'Pausar radio' : 'Reproducir radio'}>{playing ? 'Ⅱ' : '▶'}</button>
     <div className="player-divider"/><div className="player-info"><strong>Al aire: Sopetrán Stereo</strong><small aria-live="polite">{message}</small></div>
-    <div className="wave" aria-hidden="true">▂▃▅▂▇▃▅▂█▅▃▇▂▅▃▆▂▅▃▁</div>
+    <div className="wave" data-playing={playing} aria-hidden="true">▂▃▅▂▇▃▅▂█▅▃▇▂▅▃▆▂▅▃▁</div>
     <label className="volume"><span aria-hidden="true">◀))</span><span className="sr-only">Volumen</span><input type="range" min="0" max="1" step="0.05" defaultValue="1" onChange={e => { if (audio.current) audio.current.volume = Number(e.target.value); }}/></label>
     <span className="whatsapp-placeholder" title="WhatsApp por configurar" aria-label="WhatsApp por configurar">☏</span>
     <span className="schedule" title="Programación por configurar"><span aria-hidden="true">▦</span> &nbsp; Programación</span>
