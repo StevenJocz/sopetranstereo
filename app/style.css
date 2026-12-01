@@ -140,3 +140,20 @@
 @media(max-width:900px){.hero-lines{left:45%;top:36%;width:34%;height:14%}}
 @media(max-width:600px){.hero-lines{left:40%;top:45%;width:37%;height:12%}}
 @media(prefers-reduced-motion:reduce){.hero-lines path{animation:none;stroke-dashoffset:0}}
+
+/* Dibujos de aire y ondas en el capítulo de nuestra tierra. */
+.land{position:relative;isolation:isolate;overflow:hidden;min-height:355px;align-items:center}
+.land>div{position:relative;z-index:1}
+.land-decor{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.land-decor svg{position:absolute;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.land-cloud{width:clamp(100px,12vw,175px);height:auto;stroke:#df5d47;stroke-width:2;opacity:.42;animation:land-float 7s ease-in-out infinite alternate}
+.land-cloud-one{top:24px;left:7%}.land-cloud-two{top:38px;left:45%;width:clamp(120px,15vw,210px);animation-duration:9s;animation-delay:-4s}
+.land-waves{left:-2%;bottom:12px;width:77%;height:130px;stroke:#e98962;stroke-width:2;opacity:.48}
+.land-waves path{vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:.18;animation:land-wave 5s ease-in-out infinite alternate}
+.land-waves path:nth-child(2){animation-delay:-1.2s}
+.land-spark{width:34px;height:34px;right:5%;top:35px;stroke:#ed5a31;stroke-width:2;opacity:.8;animation:land-spark 8s ease-in-out infinite alternate}
+@keyframes land-float{from{transform:translateX(-8px)}to{transform:translateX(12px)}}
+@keyframes land-wave{from{stroke-dashoffset:.18}to{stroke-dashoffset:0}}
+@keyframes land-spark{from{transform:rotate(-15deg) scale(.9)}to{transform:rotate(20deg) scale(1.05)}}
+@media(max-width:600px){.land{min-height:420px;padding-top:90px;padding-bottom:100px}.land-cloud-one{top:24px;left:4%}.land-cloud-two{top:37px;left:52%;width:120px}.land-waves{width:110%;height:90px;bottom:10px}.land-spark{top:105px;right:8%;width:25px;height:25px}}
+@media(prefers-reduced-motion:reduce){.land-cloud,.land-waves path,.land-spark{animation:none}.land-waves path{stroke-dashoffset:0}}

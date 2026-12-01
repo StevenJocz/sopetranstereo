@@ -1,6 +1,7 @@
 import RadioPlayer from './RadioPlayer';
 import PeopleStrip from './PeopleStrip';
 import HeroLines from './HeroLines';
+import LandDecor from './LandDecor';
 
 export default function Home() {
   return <><header className="header"><a className="brand" href="#inicio"><span className="sound">▮▮▮</span><span><strong>Sopetrán <em>Stereo</em></strong><small>105.4 FM · Líder en sintonía</small></span></a><nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#radio">En vivo</a><a href="#actualidad">Noticias</a><a href="#radio">Programación</a><a href="#tierra">Nuestra tierra</a><a href="#gente">Nuestra gente</a><a href="#contacto">Servicios</a><a href="#contacto">Nosotros</a></nav><a className="pill red header-cta" href="#radio">▶ &nbsp; Escuchar en vivo</a></header>
@@ -8,6 +9,6 @@ export default function Home() {
   <RadioPlayer />
   <section className="news section" id="actualidad"><div className="section-title"><h2><i/>Sopetrán al día</h2><p>Noticias, comunidad y actualidad de nuestro municipio.</p><span className="news-more">Ver más noticias &nbsp; →</span></div><div className="news-grid"><article className="feature"><div><span>CULTURA</span><h3>Las Fiestas de las Frutas<br/>volvieron a llenar de vida<br/>a Sopetrán</h3></div><b>↗</b></article><div className="news-stack"><article className="news-item"><div className="news-thumb road"/><div><span>COMUNIDAD</span><h3>Avanzan obras de mejoramiento en varias veredas</h3></div></article><article className="news-item"><div className="news-thumb river"/><div><span>MEDIO AMBIENTE</span><h3>Sopetrán se suma a la jornada por nuestros ríos y quebradas</h3></div></article></div><a className="fruit" href="#tierra"><h3>Tierra<br/>de frutas</h3><p>Historias, cultivos y<br/>la tradición frutera que<br/>nos identifica.</p><b>↗</b></a></div><p className="illustrative">Contenido ilustrativo de la maqueta; pendiente de información real.</p></section>
   <PeopleStrip />
-  <section className="land section" id="tierra"><div><p className="eyebrow">AQUÍ ESTÁ NUESTRA ESENCIA</p><h2>Una tierra<br/><em>que vibra.</em></h2></div><div><p>Entre montañas, música y tradición, Sopetrán tiene historias que merecen ser escuchadas.</p><a className="pill outline" href="#contacto">Hablemos de nuestra tierra</a></div></section>
+  <section className="land section" id="tierra"><div><p className="eyebrow">AQUÍ ESTÁ NUESTRA ESENCIA</p><h2>Una tierra<br/><em>que vibra.</em></h2></div><div><p>Entre montañas, música y tradición, Sopetrán tiene historias que merecen ser escuchadas.</p><a className="pill outline" href="#contacto">Hablemos de nuestra tierra</a></div><LandDecor/></section>
   </main><footer id="contacto"><div className="footer-brand">Sopetrán <span>Stereo</span><small>105.4 FM · Nuestra tierra. Nuestra gente. Nuestra radio.</small></div><p>Hecho para encontrarnos.</p><a href="#inicio">Volver arriba ↑</a></footer></>;
 }
