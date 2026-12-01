@@ -132,10 +132,10 @@
 @media(max-width:900px){.people-list{gap:22px}.person{flex-basis:auto}.portrait{width:80px}}
 
 /* Trazos ligeros que se dibujan una sola vez sobre el paisaje. */
-.hero-lines{position:absolute;z-index:1;left:34%;top:7%;width:42%;height:27%;overflow:visible;pointer-events:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 1px 1px #0003)}
+.hero-lines{position:absolute;z-index:1;left:52%;top:3%;width:20%;height:15%;overflow:hidden;pointer-events:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 1px 1px #0003)}
 .hero-lines path{vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw-hero-line 2.2s .35s cubic-bezier(.22,.61,.36,1) forwards}
 .hero-lines path:nth-child(2){animation-delay:.55s;opacity:.8}
 @keyframes draw-hero-line{to{stroke-dashoffset:0}}
-@media(max-width:900px){.hero-lines{left:22%;top:36%;width:52%;height:16%}}
-@media(max-width:600px){.hero-lines{left:32%;top:46%;width:50%;height:13%}}
+@media(max-width:900px){.hero-lines{left:48%;top:38%;width:25%;height:11%}}
+@media(max-width:600px){.hero-lines{left:44%;top:46%;width:27%;height:10%}}
 @media(prefers-reduced-motion:reduce){.hero-lines path{animation:none;stroke-dashoffset:0}}
