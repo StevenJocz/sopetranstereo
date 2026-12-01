@@ -13,18 +13,24 @@ flock -n 9 || { echo 'Ya hay un despliegue en curso.'; exit 0; }
 git fetch --quiet origin main
 git merge --ff-only origin/main
 revision=$(git rev-parse HEAD)
+config_hash=$(cat .env .env.docker | sha256sum | cut -d " " -f 1)
+deployment_id="$revision $config_hash"
 state_dir=/var/lib/sopetran-stereo
 state_file="$state_dir/deployed-revision"
-if [[ -f "$state_file" ]] && [[ $(cat "$state_file") == "$revision" ]]; then
+if [[ -f "$state_file" ]] && [[ $(cat "$state_file") == "$deployment_id" ]]; then
   echo 'El sitio ya está actualizado.'
   exit 0
 fi
 
 docker compose config --quiet
 docker compose build sopetran-web
-docker compose run --rm --no-deps sopetran-web node scripts/init-db.mjs
+if grep -Eq '^DATABASE_URL=.+' .env.docker; then
+  docker compose run --rm --no-deps sopetran-web node scripts/init-db.mjs
+else
+  echo 'Sin DATABASE_URL: desplegando vista previa sin administración.'
+fi
 docker compose up -d --no-deps sopetran-web
 mkdir -p "$state_dir"
-printf '%s\n' "$revision" > "$state_file.tmp"
+printf '%s\n' "$deployment_id" > "$state_file.tmp"
 mv "$state_file.tmp" "$state_file"
 echo "Desplegada la revisión $revision"
