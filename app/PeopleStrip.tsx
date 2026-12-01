@@ -7,6 +7,7 @@ const people = [
   { name: 'Esteban', description: 'Talento local', portrait: 'esteban' },
   { name: 'Don Jorge', description: 'Manos del campo', portrait: 'jorge' },
   { name: 'Mariana', description: 'Juventud creativa', portrait: 'mariana' },
+  { name: 'Rosa', description: 'Arte y tradición', portrait: 'rosa' },
 ];
 
 export default function PeopleStrip() {

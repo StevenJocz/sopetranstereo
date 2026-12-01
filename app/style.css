@@ -59,7 +59,7 @@
 .schedule{padding:10px 15px;font-size:12px;font-weight:700}
 /* Franja de gente con borde superior irregular y navegación horizontal. */
 .people{isolation:isolate;padding:30px 4% 28px;min-height:130px;margin-top:20px;gap:2.5%}
-.people::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:calc(-100vw * 33 / 1536 + 1px);height:calc(100vw * 33 / 1536);background-image:linear-gradient(to bottom,transparent 80%,#151515 100%),url('/hero-iglesia.png');background-repeat:no-repeat;background-size:100% 100%,100% auto;background-position:center,center calc(-100vw * 850 / 1536)}
+.people::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:calc(-1 * clamp(45px,5vw,80px));height:calc(clamp(45px,5vw,80px) + 2px);background-image:linear-gradient(to bottom,transparent 70%,#151515 100%),url('/montanas-recorte.png');background-repeat:no-repeat;background-size:100% 100%;background-position:center bottom}
 .people h2{position:relative;flex-basis:22%;white-space:nowrap}
 .people h2::after{content:'';position:absolute;width:108px;height:4px;background:#e90024;border-radius:100%;right:14%;bottom:-14px;transform:rotate(-6deg)}
 .people-list{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.people-list::-webkit-scrollbar{display:none}.person{scroll-snap-align:start}
@@ -123,3 +123,10 @@
 @media(max-width:900px){.cloud-field{top:200px}.cloud-one{width:12%;left:40%;top:7%}.cloud-two{width:9%;left:51%;top:12%}.cloud-three{width:8%;left:60%;top:5%}}
 @media(max-width:600px){.cloud-field{top:300px}.cloud-one{width:13%;left:40%;top:5%}.cloud-two{width:10%;left:52%;top:10%}.cloud-three{width:8%;left:61%;top:5%}}
 @media(prefers-reduced-motion:reduce){.cloud{animation:none;will-change:auto}}
+
+/* Cinco historias con una separación consistente y desplazamiento en pantallas estrechas. */
+.people-list{justify-content:flex-start;gap:clamp(12px,1.2vw,22px)}
+.person{flex:0 0 clamp(145px,12vw,200px);gap:10px}
+.portrait{width:clamp(62px,5vw,90px)}
+.portrait.rosa{background-image:url('/persona-artesana.png');background-size:cover;background-position:center}
+@media(max-width:900px){.people-list{gap:22px}.person{flex-basis:auto}.portrait{width:80px}}
