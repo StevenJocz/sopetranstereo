@@ -22,3 +22,8 @@ export async function getPublishedArticle(slug: string): Promise<Article | undef
   if (!databaseConfigured()) return examples.find(article=>article.slug===slug);
   return (await db().query<Article>("SELECT * FROM news_articles WHERE status = 'published' AND slug = $1", [slug])).rows[0];
 }
+
+export async function getIndexableArticles():Promise<Pick<Article,'slug'|'updated_at'>[]> {
+  if (!databaseConfigured()) return [];
+  return (await db().query<Pick<Article,'slug'|'updated_at'>>("SELECT slug, updated_at FROM news_articles WHERE status = 'published' AND is_example = false ORDER BY published_at DESC NULLS LAST, created_at DESC")).rows;
+}
