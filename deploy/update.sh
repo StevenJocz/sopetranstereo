@@ -4,7 +4,7 @@ set -Eeuo pipefail
 # Run in the dedicated checkout, with .env and .env.docker configured locally.
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 exec 9>/var/lock/sopetran-stereo-deploy.lock
-flock -n 9 || { echo 'Ya hay un despliegue en curso.'; exit 0; }
+flock -w 900 9 || { echo 'Otro despliegue no termino en 15 min.' >&2; exit 1; }
 
 [[ -f .env && -f .env.docker ]] || { echo 'Faltan .env o .env.docker.' >&2; exit 1; }
 [[ $(git branch --show-current) == main ]] || { echo 'El checkout debe estar en main.' >&2; exit 1; }
