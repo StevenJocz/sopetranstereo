@@ -1,0 +1,18 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, sopetran]
+    timeout-minutes: 20
+    steps:
+      - name: Desplegar en el servidor
+        run: bash /opt/sopetran-stereo/app/deploy/update.sh
